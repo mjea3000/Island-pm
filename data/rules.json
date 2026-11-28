@@ -1,0 +1,19 @@
+{
+  "purdahMonths": 3,
+  "earlyElectionCampaignMonths": 1,
+  "freezeAllowanceMonths": 1,
+  "freezeCooldownMonths": 6,
+  "decisionTimeLimitMonths": 0.5,
+  "bankruptcyDebtPct": 120,
+  "unrestResignation": 85,
+  "unrestResignationMonths": 2,
+  "rebelLoyalty": 30,
+  "coupApproval": 30,
+  "coupBackers": 3,
+  "coupMonths": 3,
+  "warnings": {
+    "debtPct": [85, 100, 110],
+    "unrest": [55, 70, 80],
+    "approval": [35, 30]
+  }
+}

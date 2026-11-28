@@ -1,0 +1,39 @@
+[
+  {
+    "id": "steady-ship",
+    "name": "Steady Ship",
+    "difficulty": 1,
+    "available": true,
+    "blurb": "You inherit a calm, balanced island. Tourism is healthy, debt is manageable and the hurricane season has been kind. Don't break what works, and keep your promises.",
+    "start": {
+      "visitors": 9.0, "unemployment": 6.5, "debtPct": 45, "inflation": 2.5,
+      "infrastructure": 55, "services": 55, "environment": 70,
+      "approval": 50, "unrest": 15, "gdp": 380, "population": 15200
+    },
+    "policies": { "tax": 15, "importDuty": 12, "marketing": 4, "infraSpend": 10, "servicesSpend": 25, "protection": 50 },
+    "hurricaneRiskPerMonth": 0.04,
+    "worldShockRisk": 0.02,
+    "rival": "Desmond Okafor-Hale",
+    "constituencies": [
+      { "id": "c1", "name": "Port Belmont North", "lean": 12, "held": true, "mp": "You", "issue": "approval", "pm": true },
+      { "id": "c2", "name": "Port Belmont South", "lean": 8, "held": true, "mp": "Desmond Okafor-Hale", "issue": "debtPct", "rival": true },
+      { "id": "c3", "name": "Saltpond", "lean": 6, "held": true, "mp": "Marcia Lindo", "issue": "environment" },
+      { "id": "c4", "name": "Cayman Bay", "lean": 4, "held": true, "mp": "Tobias Rennick", "issue": "visitors" },
+      { "id": "c5", "name": "The Heights", "lean": 3, "held": true, "mp": "Grace Mbeki-Thorne", "issue": "services" },
+      { "id": "c6", "name": "Long Reef", "lean": 1, "held": true, "mp": "Samuel Achebe-Price", "issue": "unemployment" },
+      { "id": "c7", "name": "Windward", "lean": 0, "held": true, "mp": "Lorna Castell", "issue": "infrastructure" },
+      { "id": "c8", "name": "Fishers Point", "lean": -3, "held": false, "mp": "Errol Quashie", "issue": "inflation" },
+      { "id": "c9", "name": "East End", "lean": -5, "held": false, "mp": "Patrice Domingo", "issue": "unemployment" },
+      { "id": "c10", "name": "Coral Hill", "lean": -8, "held": false, "mp": "Neville Strand", "issue": "visitors" },
+      { "id": "c11", "name": "Sandy Ground", "lean": -12, "held": false, "mp": "Beverly Ayodele", "issue": "inflation" }
+    ]
+  },
+  { "id": "tired-economy", "name": "Tired Economy", "difficulty": 2, "available": false,
+    "blurb": "Visitor numbers have been sliding for years and the young are leaving. Coming soon." },
+  { "id": "debt-trap", "name": "Debt Trap", "difficulty": 3, "available": false,
+    "blurb": "The last government borrowed heavily. Lenders are nervous. Coming soon." },
+  { "id": "post-hurricane", "name": "Post-Hurricane", "difficulty": 4, "available": false,
+    "blurb": "A Category 4 storm hit two weeks before the election. Rebuild, fast. Coming soon." },
+  { "id": "perfect-storm", "name": "Perfect Storm", "difficulty": 5, "available": false,
+    "blurb": "Debt, decline, damage and a divided party. Good luck. Coming soon." }
+]

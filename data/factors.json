@@ -1,0 +1,51 @@
+[
+  {
+    "id": "visitors", "name": "Tourism", "unit": "k visitors/mo", "decimals": 1,
+    "higherIsBetter": true, "pledgeable": true,
+    "tolerance": 0.8, "defaultImprovement": 1.0, "minTarget": 4, "maxTarget": 20, "step": 0.5, "weight": 3.5,
+    "pledgeText": "Visitors per month at least",
+    "description": "Thousands of tourists arriving each month. Tourism is about half the island's economy."
+  },
+  {
+    "id": "unemployment", "name": "Unemployment", "unit": "%", "decimals": 1,
+    "higherIsBetter": false, "pledgeable": true,
+    "tolerance": 1.0, "defaultImprovement": 1.0, "minTarget": 1, "maxTarget": 15, "step": 0.5, "weight": 3.5,
+    "pledgeText": "Unemployment no higher than",
+    "description": "Share of the workforce without a job. High unemployment makes young people emigrate."
+  },
+  {
+    "id": "debtPct", "name": "Public debt", "unit": "% of GDP", "decimals": 0,
+    "higherIsBetter": false, "pledgeable": true,
+    "tolerance": 5, "defaultImprovement": 4, "minTarget": 10, "maxTarget": 100, "step": 1, "weight": 2.5,
+    "pledgeText": "Public debt no higher than",
+    "description": "Government debt as a share of the economy. Lenders panic above about 100%."
+  },
+  {
+    "id": "inflation", "name": "Cost of living", "unit": "% inflation", "decimals": 1,
+    "higherIsBetter": false, "pledgeable": true,
+    "tolerance": 0.8, "defaultImprovement": 0.3, "minTarget": 0, "maxTarget": 10, "step": 0.1, "weight": 3,
+    "pledgeText": "Inflation no higher than",
+    "description": "How fast prices are rising. Almost everything is imported, so import duty feeds straight into prices."
+  },
+  {
+    "id": "infrastructure", "name": "Infrastructure", "unit": "/100", "decimals": 0,
+    "higherIsBetter": true, "pledgeable": true,
+    "tolerance": 4, "defaultImprovement": 6, "minTarget": 10, "maxTarget": 100, "step": 1, "weight": 2,
+    "pledgeText": "Infrastructure score at least",
+    "description": "Roads, airport, port, power and water. Good infrastructure attracts visitors and survives hurricanes better."
+  },
+  {
+    "id": "services", "name": "Health & education", "unit": "/100", "decimals": 0,
+    "higherIsBetter": true, "pledgeable": true,
+    "tolerance": 4, "defaultImprovement": 6, "minTarget": 10, "maxTarget": 100, "step": 1, "weight": 2.5,
+    "pledgeText": "Health & education score at least",
+    "description": "Quality of the clinic, hospital and schools."
+  },
+  {
+    "id": "environment", "name": "Environment", "unit": "/100", "decimals": 0,
+    "higherIsBetter": true, "pledgeable": true,
+    "tolerance": 4, "defaultImprovement": 3, "minTarget": 10, "maxTarget": 100, "step": 1, "weight": 1.5,
+    "pledgeText": "Reef & beach health at least",
+    "description": "Health of the reefs, beaches and salt ponds. Tourists come for these."
+  }
+]

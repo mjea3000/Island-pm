@@ -1,0 +1,10 @@
+{
+  "name": "Santa Corvina",
+  "capital": "Port Belmont",
+  "demonym": "Corvinan",
+  "currency": "$",
+  "startYear": 2027,
+  "startMonth": 1,
+  "houseSeats": 11,
+  "opposition": { "name": "People's Alliance", "leader": "Hortense Vane" }
+}

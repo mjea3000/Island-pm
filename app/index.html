@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>Island PM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TITLE / SCENARIO SCREEN -->
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <h1 class="logo">Island <span>PM</span></h1>
+      <p class="tagline">So you think you can run a country? You have just been elected Prime Minister of <b id="island-name-title">the island</b>. Stay in power as long as you can.</p>
+
+      <h2>1. Choose a scenario</h2>
+      <div id="scenario-list" class="scenario-list"></div>
+
+      <h2>2. Game settings</h2>
+      <div class="settings">
+        <fieldset>
+          <legend>Clock speed</legend>
+          <label><input type="radio" name="speed" value="60000" checked /> Standard: 1 minute = 1 month <small>(a 5-year term takes an hour)</small></label>
+          <label><input type="radio" name="speed" value="15000" /> Quick: 15 seconds = 1 month</label>
+          <label><input type="radio" name="speed" value="3000" /> Test: 3 seconds = 1 month</label>
+        </fieldset>
+        <fieldset>
+          <legend>Term length</legend>
+          <label><input type="radio" name="term" value="60" checked /> 5 years (normal)</label>
+          <label><input type="radio" name="term" value="24" /> 2 years (short, for testing)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Pressure</legend>
+          <label><input type="checkbox" id="relaxed" /> Relaxed mode: allow pausing the clock <small>(easiest scenario only)</small></label>
+        </fieldset>
+      </div>
+      <button id="btn-to-manifesto" class="btn primary big">Next: write your manifesto →</button>
+
+      <div id="leaderboard" class="leaderboard"></div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO SCREEN -->
+  <section id="screen-manifesto" class="screen hidden">
+    <div class="title-wrap wide">
+      <h1 id="manifesto-heading">Your manifesto</h1>
+      <p class="lead" id="manifesto-lead"></p>
+      <div class="names">
+        <label>Party name <input id="party-name" maxlength="40" value="Island Progress Party" /></label>
+        <label>Your name <input id="pm-name" maxlength="40" value="Alex Morgan" /></label>
+      </div>
+      <table class="manifesto">
+        <thead>
+          <tr><th>Pledge</th><th>Now</th><th>Default target</th><th>Your target <small>(leave blank for default)</small></th><th>How bold?</th></tr>
+        </thead>
+        <tbody id="manifesto-rows"></tbody>
+      </table>
+      <div class="ambition-box">
+        <div>Overall promise level: <b id="ambition-label">Default</b></div>
+        <div class="meter"><div id="ambition-meter"></div></div>
+        <p class="hint">Bold promises win you a bigger honeymoon in the polls. But every pledge you break hurts, and the ones you over-promised hurt most. Each pledge is green while you're on track to hit it by election day, amber when slipping, and red when it looks broken.</p>
+      </div>
+      <div class="row-buttons">
+        <button id="btn-back-title" class="btn">← Back</button>
+        <button id="btn-start" class="btn primary big">Publish manifesto and take office</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GAME SCREEN -->
+  <section id="screen-game" class="screen hidden">
+    <header class="topbar">
+      <div class="brand"><b id="hdr-island"></b><span id="hdr-party"></span></div>
+      <div class="clock">
+        <div class="date" id="hdr-date"></div>
+        <div class="term" id="hdr-term"></div>
+        <div class="termbar"><div id="hdr-termbar"></div></div>
+      </div>
+      <div class="approval-hdr">
+        <div class="lbl">Approval</div>
+        <div class="big" id="hdr-approval"></div>
+      </div>
+      <div class="actions">
+        <button id="btn-pause" class="btn hidden">⏸ Pause</button>
+        <button id="btn-freeze" class="btn freeze">⏯ Decision time</button>
+        <button id="btn-early" class="btn danger">Call early election</button>
+      </div>
+    </header>
+
+    <div id="freeze-banner" class="banner hidden"></div>
+    <div id="purdah-banner" class="banner purdah hidden">Election campaign: purdah. Policies are locked until polling day.</div>
+
+    <main class="game-grid">
+      <div class="col-left">
+        <h3>The island</h3>
+        <div id="dashboard" class="dashboard"></div>
+        <h3>Latest news</h3>
+        <ul id="news-log" class="news-log"></ul>
+      </div>
+      <div class="col-right">
+        <h3>Policies <small>(changes phase in over months)</small></h3>
+        <div id="sliders" class="sliders"></div>
+        <div class="two-col">
+          <div>
+            <h3>Budget <small>($M per year)</small></h3>
+            <div id="budget" class="budget"></div>
+          </div>
+          <div>
+            <h3>Parliament</h3>
+            <div id="parliament" class="parliament"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ticker">
+      <div class="ticker-label" id="ticker-label">NEWS</div>
+      <div class="ticker-window" id="ticker-window"><span id="ticker-text"></span></div>
+    </footer>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="../build/renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "hurricane",
+    "kind": "hurricane",
+    "headline": "HURRICANE {name} (Category {cat}) strikes {island}: damage across the island",
+    "followUp": "Clean-up begins after Hurricane {name}. Visitor bookings cancelled; repair bill estimated at ${cost}M"
+  },
+  {
+    "id": "cruise-pier",
+    "title": "Cruise line wants a mega-pier",
+    "text": "A large cruise company offers to build a deep-water pier at Cayman Bay, at no cost to the government. It would bring thousands of day visitors, but dredging would damage the reef.",
+    "probability": 0.03, "minMonth": 4, "once": true,
+    "headline": "Cruise giant eyes Cayman Bay for mega-pier: PM to decide",
+    "choices": [
+      { "label": "Approve the pier", "effects": { "tourismBase": 0.08, "environment": -10, "approval": 1 },
+        "headline": "PM approves cruise pier. Divers and fishermen furious, shops delighted" },
+      { "label": "Turn it down", "effects": { "approval": -1, "environment": 1 },
+        "headline": "PM rejects cruise pier: 'Our reef is not for sale'" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "teacher-strike",
+    "title": "Teachers threaten to strike",
+    "text": "The teachers' union demands a 6% pay rise and says schools will close next month without it.",
+    "probability": 0.025, "minMonth": 6, "cooldown": 24,
+    "headline": "Teachers' union sets strike date over pay",
+    "choices": [
+      { "label": "Give the pay rise (+$1.5M/yr)", "effects": { "extraSpending": 1.5, "approval": 2, "services": 1 },
+        "headline": "Strike off: government agrees teachers' pay deal" },
+      { "label": "Refuse and hold firm", "effects": { "services": -4, "unrest": 10, "approval": -3 },
+        "headline": "Schools shut as teachers walk out. Parents fume" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "bank-derisking",
+    "title": "Overseas bank threatens to cut ties",
+    "text": "The island's last correspondent bank in New York says it will close accounts unless anti-money-laundering rules are tightened. The small offshore finance sector would suffer from tougher rules, but losing the bank would be worse.",
+    "probability": 0.02, "minMonth": 8, "once": true,
+    "headline": "Correspondent bank warns {island}: tighten rules or lose access",
+    "choices": [
+      { "label": "Tighten the rules ($1M cost)", "effects": { "debt": 1, "gdpShock": -0.01 },
+        "headline": "New finance rules pass. Bank stays, some firms grumble" },
+      { "label": "Ignore the warning", "effects": { "gamble": 0.5, "gambleFail": { "gdpShock": -0.05, "approval": -4 }, "gambleWin": { "approval": 1 } },
+        "headline": "Government shrugs off bank warning" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "minister-scandal",
+    "title": "Minister caught in contracts scandal",
+    "text": "{mp}, one of your MPs, is accused of steering a road contract to a cousin's firm. The press want to know whether you will sack them.",
+    "probability": 0.02, "minMonth": 5, "cooldown": 18,
+    "needsMp": true,
+    "headline": "Contracts row engulfs {mp}",
+    "choices": [
+      { "label": "Sack them", "effects": { "mpLoyalty": -45, "approval": 2 },
+        "headline": "PM sacks {mp} over contracts row" },
+      { "label": "Stand by them", "effects": { "approval": -5, "mpLoyalty": 10, "allLoyalty": -3 },
+        "headline": "PM backs {mp} despite contracts evidence. 'Cronyism', says opposition" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "donor-grant",
+    "title": "Development grant offer",
+    "text": "A large overseas donor offers a $12M grant for coastal defences, on condition that a foreign firm runs the project.",
+    "probability": 0.015, "minMonth": 10, "once": true,
+    "headline": "Foreign donor dangles $12M coastal grant",
+    "choices": [
+      { "label": "Accept the grant", "effects": { "debt": -12, "infrastructure": 3, "approval": -1 },
+        "headline": "Grant accepted. Opposition: 'Who really runs {island}?'" },
+      { "label": "Decline politely", "effects": { "approval": 1 },
+        "headline": "PM declines donor grant: 'We will build our own'" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "hotel-investment",
+    "probability": 0.02, "minMonth": 3, "cooldown": 18,
+    "headline": "New boutique resort announced for Long Reef: 120 jobs promised",
+    "effects": { "tourismBase": 0.03, "environment": -2 }
+  },
+  {
+    "id": "oil-spike",
+    "probability": 0.015, "minMonth": 2, "cooldown": 24,
+    "headline": "World oil price soars: fuel and food costs set to jump on {island}",
+    "effects": { "inflationShock": 2.0, "approval": -2 }
+  },
+  {
+    "id": "airline-cut",
+    "probability": 0.012, "minMonth": 6, "cooldown": 30,
+    "headline": "Major airline drops direct flight to {island}",
+    "effects": { "tourismShock": -0.12 }
+  },
+  {
+    "id": "travel-award",
+    "probability": 0.015, "minMonth": 3, "cooldown": 24, "condition": "environment > 70",
+    "headline": "{island} named 'Best Hidden Beach Island' by travel magazine",
+    "effects": { "tourismBase": 0.03, "approval": 1 }
+  },
+  {
+    "id": "sargassum",
+    "probability": 0.02, "minMonth": 2, "cooldown": 12, "months": [4, 5, 6, 7, 8],
+    "headline": "Sargassum seaweed piles up on east coast beaches",
+    "effects": { "tourismShock": -0.04, "environment": -2 }
+  }
+]
