@@ -1,0 +1,34 @@
+{
+  "portfolios": [
+    {
+      "id": "finance",
+      "name": "Minister of Finance",
+      "short": "Finance",
+      "area": "Tax collection and the budget. A skilled minister raises more revenue from the same tax rates."
+    },
+    {
+      "id": "tourism",
+      "name": "Minister of Tourism",
+      "short": "Tourism",
+      "area": "Marketing and airline deals. A skilled minister brings in more visitors."
+    },
+    {
+      "id": "health",
+      "name": "Minister of Health & Education",
+      "short": "Health & Ed",
+      "area": "Schools, clinic and hospital. A skilled minister gets more out of the budget."
+    },
+    {
+      "id": "infrastructure",
+      "name": "Minister of Infrastructure",
+      "short": "Infrastructure",
+      "area": "Roads, port, airport and power. A skilled minister builds faster."
+    },
+    {
+      "id": "environment",
+      "name": "Minister of the Environment",
+      "short": "Environment",
+      "area": "Reefs, beaches and planning. A skilled minister protects more for less."
+    }
+  ]
+}

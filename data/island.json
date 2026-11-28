@@ -6,5 +6,56 @@
   "startYear": 2027,
   "startMonth": 1,
   "houseSeats": 11,
-  "opposition": { "name": "People's Alliance", "leader": "Hortense Vane" }
+  "opposition": {
+    "name": "People's Alliance",
+    "leader": "Hortense Vane"
+  },
+  "union": {
+    "name": "General Workers' Union",
+    "boss": "Clement Duverney",
+    "title": "General Secretary"
+  },
+  "touristSeason": [
+    12,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stormSeason": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "stormPeak": [
+    8,
+    9,
+    10
+  ],
+  "monthlyTempC": [
+    27,
+    27,
+    27,
+    28,
+    29,
+    30,
+    30,
+    31,
+    31,
+    30,
+    29,
+    28
+  ],
+  "wetSeason": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
 }

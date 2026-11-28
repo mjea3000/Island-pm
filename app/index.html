@@ -11,8 +11,12 @@
   <!-- TITLE / SCENARIO SCREEN -->
   <section id="screen-title" class="screen">
     <div class="title-wrap">
-      <h1 class="logo">Island <span>PM</span></h1>
+      <div class="title-top">
+        <h1 class="logo">Island <span>PM</span></h1>
+        <button id="btn-sound-title" class="btn sound-btn" title="Sound on or off">🔊</button>
+      </div>
       <p class="tagline">So you think you can run a country? You have just been elected Prime Minister of <b id="island-name-title">the island</b>. Stay in power as long as you can.</p>
+      <div id="resume-box" class="resume-box hidden"></div>
 
       <h2>1. Choose a scenario</h2>
       <div id="scenario-list" class="scenario-list"></div>
@@ -56,6 +60,26 @@
         </thead>
         <tbody id="manifesto-rows"></tbody>
       </table></div>
+
+      <div class="vat-box">
+        <h3>The big debate: should {island} bring in a sales tax (VAT)?</h3>
+        <p class="hint" id="vat-intro"></p>
+        <div class="vat-choices">
+          <fieldset>
+            <legend>Your stance</legend>
+            <label><input type="radio" name="vat-stance" value="against" /> Rule it out</label>
+            <label><input type="radio" name="vat-stance" value="none" checked /> Say nothing</label>
+            <label><input type="radio" name="vat-stance" value="for" /> Promise to introduce it</label>
+          </fieldset>
+          <fieldset id="vat-loud-box">
+            <legend>How loudly?</legend>
+            <label><input type="radio" name="vat-loud" value="quiet" checked /> A quiet line in the small print</label>
+            <label><input type="radio" name="vat-loud" value="loud" /> A headline pledge ("read my lips")</label>
+          </fieldset>
+        </div>
+        <p class="hint">A loud pledge wins more support while the public agrees with you, and costs more if they turn against you or if you U-turn later.</p>
+      </div>
+
       <div class="ambition-box">
         <div>Overall promise level: <b id="ambition-label">Default</b></div>
         <div class="meter"><div id="ambition-meter"></div></div>
@@ -63,7 +87,7 @@
       </div>
       <div class="row-buttons">
         <button id="btn-back-title" class="btn">← Back</button>
-        <button id="btn-start" class="btn primary big">Publish manifesto and take office</button>
+        <button id="btn-start" class="btn primary big">Publish manifesto → choose your cabinet</button>
       </div>
     </div>
   </section>
@@ -75,7 +99,6 @@
       <div class="clock">
         <div class="date" id="hdr-date"></div>
         <div class="term" id="hdr-term"></div>
-        <div class="termbar"><div id="hdr-termbar"></div></div>
       </div>
       <div class="approval-hdr">
         <div class="lbl">Approval</div>
@@ -83,38 +106,44 @@
       </div>
       <div class="actions">
         <button id="btn-pause" class="btn hidden">⏸ Pause</button>
+        <button id="btn-cabinet" class="btn">Cabinet</button>
+        <button id="btn-save" class="btn" title="Save the game on this computer">Save</button>
+        <button id="btn-sound" class="btn sound-btn" title="Sound on or off">🔊</button>
         <button id="btn-freeze" class="btn freeze">⏯ Decision time</button>
         <button id="btn-early" class="btn danger">Call early election</button>
       </div>
     </header>
+    <div id="calendar" class="calendar"></div>
 
     <div id="freeze-banner" class="banner hidden"></div>
-    <div id="purdah-banner" class="banner purdah hidden">Election campaign: purdah. Policies are locked until polling day.</div>
+    <div id="purdah-banner" class="banner purdah hidden">Election campaign: purdah. Policies and cabinet are locked until polling day.</div>
 
     <main class="game-grid">
-      <div class="col-left">
+      <div class="col col-a">
+        <div class="panel map-panel"><div id="island-map"></div></div>
+        <div class="panel"><h3>Weather forecast</h3><div id="weather" class="weather"></div></div>
+        <div class="panel"><h3>Opinion poll</h3><div id="poll"></div></div>
+        <div class="panel"><h3>Latest news</h3><ul id="news-log" class="news-log"></ul></div>
+      </div>
+      <div class="col col-b">
         <h3>The island</h3>
         <div id="dashboard" class="dashboard"></div>
-        <h3>Latest news</h3>
-        <ul id="news-log" class="news-log"></ul>
+        <h3>Budget <small>($M per year)</small></h3>
+        <div id="budget" class="panel budget"></div>
       </div>
-      <div class="col-right">
+      <div class="col col-c">
         <h3>Policies <small>(changes phase in over months)</small></h3>
         <div id="sliders" class="sliders"></div>
-        <div class="two-col">
-          <div>
-            <h3>Budget <small>($M per year)</small></h3>
-            <div id="budget" class="budget"></div>
-          </div>
-          <div>
-            <h3>Parliament</h3>
-            <div id="parliament" class="parliament"></div>
-          </div>
-        </div>
+        <h3>Sales tax debate</h3>
+        <div id="vat-panel" class="panel"></div>
+        <h3>Unions</h3>
+        <div id="union-panel" class="panel"></div>
+        <h3>Parliament</h3>
+        <div id="parliament" class="panel parliament"></div>
       </div>
     </main>
 
-    <footer class="ticker">
+    <footer class="ticker" id="ticker">
       <div class="ticker-label" id="ticker-label">NEWS</div>
       <div class="ticker-window" id="ticker-window"><span id="ticker-text"></span></div>
     </footer>
@@ -124,6 +153,7 @@
   <div id="modal" class="modal hidden">
     <div class="modal-card" id="modal-card"></div>
   </div>
+  <div id="toast" class="toast hidden"></div>
 
   <script src="../build/renderer.js"></script>
 </body>

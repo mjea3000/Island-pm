@@ -12,10 +12,10 @@
     "probability": 0.03, "minMonth": 4, "once": true,
     "headline": "Cruise giant eyes Cayman Bay for mega-pier: PM to decide",
     "choices": [
-      { "label": "Approve the pier", "effects": { "tourismBase": 0.08, "environment": -10, "approval": 1 },
-        "headline": "PM approves cruise pier. Divers and fishermen furious, shops delighted" },
+      { "label": "Approve the pier", "effects": { "tourismBase": 0.08, "environment": -10, "approval": 1, "mapFlag": "cruisePier" },
+        "headline": "PM approves cruise pier. Divers and fishermen furious, shops delighted", "tone": "neutral" },
       { "label": "Turn it down", "effects": { "approval": -1, "environment": 1 },
-        "headline": "PM rejects cruise pier: 'Our reef is not for sale'" }
+        "headline": "PM rejects cruise pier: 'Our reef is not for sale'", "tone": "neutral" }
     ],
     "default": 1
   },
@@ -23,13 +23,57 @@
     "id": "teacher-strike",
     "title": "Teachers threaten to strike",
     "text": "The teachers' union demands a 6% pay rise and says schools will close next month without it.",
-    "probability": 0.025, "minMonth": 6, "cooldown": 24,
+    "probability": 0.02, "minMonth": 6, "cooldown": 24,
     "headline": "Teachers' union sets strike date over pay",
     "choices": [
-      { "label": "Give the pay rise (+$1.5M/yr)", "effects": { "extraSpending": 1.5, "approval": 2, "services": 1 },
-        "headline": "Strike off: government agrees teachers' pay deal" },
-      { "label": "Refuse and hold firm", "effects": { "services": -4, "unrest": 10, "approval": -3 },
-        "headline": "Schools shut as teachers walk out. Parents fume" }
+      { "label": "Give the pay rise (+$1.5M/yr)", "effects": { "extraSpending": 1.5, "approval": 2, "services": 1, "unionPressure": -10 },
+        "headline": "Strike off: government agrees teachers' pay deal", "tone": "good" },
+      { "label": "Refuse and hold firm", "effects": { "services": -4, "unrest": 10, "approval": -3, "unionPressure": 12 },
+        "headline": "Schools shut as teachers walk out. Parents fume", "tone": "bad" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "union-demand",
+    "trigger": "union",
+    "title": "The union wants a pay rise",
+    "text": "{union_boss}, {union_title} of the {union}, says wages have fallen behind prices. The union wants a 5% rise for public workers and says it will call a general strike if the government won't deal.",
+    "headline": "{union_boss} of the {union} demands an across-the-board pay rise",
+    "choices": [
+      { "label": "Agree the full rise (+$2M/yr, prices up a little)", "effects": { "extraSpending": 2.0, "unionPressure": -45, "inflationShock": 0.3, "approval": 1 },
+        "headline": "Pay deal agreed. {union_boss}: 'A fair day's pay at last'", "tone": "good" },
+      { "label": "Offer half (+$1M/yr, some risk of a strike)", "effects": { "extraSpending": 1.0, "unionPressure": -20, "strikeRisk": 0.35 },
+        "headline": "Government offers half. Union 'considering its options'", "tone": "neutral" },
+      { "label": "Refuse (high risk of a strike)", "effects": { "unionPressure": 15, "strikeRisk": 0.75, "approval": -1 },
+        "headline": "Government rejects union pay claim outright", "tone": "bad" }
+    ],
+    "default": 2
+  },
+  {
+    "id": "strike-settle",
+    "trigger": "strike",
+    "title": "The strike goes on",
+    "text": "The general strike is costing the island dearly: cruise ships are diverting and hotels can barely function. {union_boss} says the union will go back to work for a $2.5M-a-year deal.",
+    "headline": "Talks offered as strike bites",
+    "choices": [
+      { "label": "Settle (+$2.5M/yr)", "effects": { "extraSpending": 2.5, "unionPressure": -50, "endStrike": 1, "approval": 1 },
+        "headline": "Strike settled after government pays up", "tone": "good" },
+      { "label": "Hold out", "effects": { "unionPressure": 5, "approval": -1 },
+        "headline": "PM refuses to give in to strikers", "tone": "bad" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "minister-scandal",
+    "trigger": "scandal",
+    "title": "Minister caught in a scandal",
+    "text": "{mp}, your {portfolio}, is accused of steering a government contract to a cousin's firm. The press want to know whether you will sack them.",
+    "headline": "Contracts row engulfs {portfolio} {mp}",
+    "choices": [
+      { "label": "Sack them", "effects": { "sackMp": 1, "mpLoyalty": -45, "approval": 2 },
+        "headline": "PM sacks {mp} over contracts row", "tone": "neutral" },
+      { "label": "Stand by them", "effects": { "approval": -5, "mpLoyalty": 10, "allLoyalty": -3 },
+        "headline": "PM backs {mp} despite contracts evidence. 'Cronyism', says opposition", "tone": "bad" }
     ],
     "default": 1
   },
@@ -39,26 +83,12 @@
     "text": "The island's last correspondent bank in New York says it will close accounts unless anti-money-laundering rules are tightened. The small offshore finance sector would suffer from tougher rules, but losing the bank would be worse.",
     "probability": 0.02, "minMonth": 8, "once": true,
     "headline": "Correspondent bank warns {island}: tighten rules or lose access",
+    "tone": "bad",
     "choices": [
       { "label": "Tighten the rules ($1M cost)", "effects": { "debt": 1, "gdpShock": -0.01 },
-        "headline": "New finance rules pass. Bank stays, some firms grumble" },
+        "headline": "New finance rules pass. Bank stays, some firms grumble", "tone": "neutral" },
       { "label": "Ignore the warning", "effects": { "gamble": 0.5, "gambleFail": { "gdpShock": -0.05, "approval": -4 }, "gambleWin": { "approval": 1 } },
-        "headline": "Government shrugs off bank warning" }
-    ],
-    "default": 1
-  },
-  {
-    "id": "minister-scandal",
-    "title": "Minister caught in contracts scandal",
-    "text": "{mp}, one of your MPs, is accused of steering a road contract to a cousin's firm. The press want to know whether you will sack them.",
-    "probability": 0.02, "minMonth": 5, "cooldown": 18,
-    "needsMp": true,
-    "headline": "Contracts row engulfs {mp}",
-    "choices": [
-      { "label": "Sack them", "effects": { "mpLoyalty": -45, "approval": 2 },
-        "headline": "PM sacks {mp} over contracts row" },
-      { "label": "Stand by them", "effects": { "approval": -5, "mpLoyalty": 10, "allLoyalty": -3 },
-        "headline": "PM backs {mp} despite contracts evidence. 'Cronyism', says opposition" }
+        "headline": "Government shrugs off bank warning", "tone": "neutral" }
     ],
     "default": 1
   },
@@ -69,41 +99,88 @@
     "probability": 0.015, "minMonth": 10, "once": true,
     "headline": "Foreign donor dangles $12M coastal grant",
     "choices": [
-      { "label": "Accept the grant", "effects": { "debt": -12, "infrastructure": 3, "approval": -1 },
-        "headline": "Grant accepted. Opposition: 'Who really runs {island}?'" },
+      { "label": "Accept the grant", "effects": { "debt": -12, "infrastructure": 3, "approval": -1, "mapFlag": "construction" },
+        "headline": "Grant accepted. Opposition: 'Who really runs {island}?'", "tone": "neutral" },
       { "label": "Decline politely", "effects": { "approval": 1 },
-        "headline": "PM declines donor grant: 'We will build our own'" }
+        "headline": "PM declines donor grant: 'We will build our own'", "tone": "neutral" }
     ],
     "default": 1
+  },
+  {
+    "id": "imf-advice",
+    "title": "IMF mission recommends a sales tax",
+    "text": "Visiting economists from the IMF say the island relies too much on import duty and should bring in a broad sales tax (VAT). Business groups agree. The unions are furious.",
+    "probability": 0.015, "minMonth": 12, "once": true, "condition": "debtPct > 50",
+    "headline": "IMF urges {island} to bring in VAT",
+    "choices": [
+      { "label": "Welcome the report", "effects": { "vatOpinion": 6, "unionPressure": 8 },
+        "headline": "PM 'welcomes' IMF report. Unions see red", "tone": "neutral" },
+      { "label": "Reject it publicly", "effects": { "vatOpinion": -4, "unionPressure": -5 },
+        "headline": "PM rejects IMF advice: 'We decide our own taxes'", "tone": "neutral" }
+    ],
+    "default": 1
+  },
+  {
+    "id": "neighbour-vat",
+    "probability": 0.02, "minMonth": 6, "once": true,
+    "headline": "Neighbouring island cuts income tax after bringing in VAT. Business leaders take note",
+    "tone": "neutral",
+    "effects": { "vatOpinion": 5 }
+  },
+  {
+    "id": "vat-receipts-story",
+    "probability": 0.02, "minMonth": 6, "cooldown": 18,
+    "headline": "Pensioner's shopping bill goes viral: 'They want to tax my bread?'",
+    "tone": "neutral",
+    "effects": { "vatOpinion": -6, "unionPressure": 4 }
+  },
+  {
+    "id": "chamber-campaign",
+    "probability": 0.02, "minMonth": 4, "cooldown": 18,
+    "headline": "Chamber of Commerce launches 'Fair Tax' campaign for VAT",
+    "tone": "neutral",
+    "effects": { "vatOpinion": 4 }
+  },
+  {
+    "id": "union-rally",
+    "probability": 0.02, "minMonth": 4, "cooldown": 15,
+    "headline": "{union_boss} leads rally: 'No tax on the poor!'",
+    "tone": "bad",
+    "effects": { "vatOpinion": -5, "unionPressure": 6, "unrest": 4, "mapFlag": "protest" }
   },
   {
     "id": "hotel-investment",
     "probability": 0.02, "minMonth": 3, "cooldown": 18,
     "headline": "New boutique resort announced for Long Reef: 120 jobs promised",
-    "effects": { "tourismBase": 0.03, "environment": -2 }
+    "tone": "good",
+    "effects": { "tourismBase": 0.03, "environment": -2, "mapFlag": "resort" }
   },
   {
     "id": "oil-spike",
     "probability": 0.015, "minMonth": 2, "cooldown": 24,
     "headline": "World oil price soars: fuel and food costs set to jump on {island}",
-    "effects": { "inflationShock": 2.0, "approval": -2 }
+    "tone": "bad",
+    "effects": { "inflationShock": 2.0, "approval": -2, "unionPressure": 10, "vatOpinion": -3 }
   },
   {
     "id": "airline-cut",
     "probability": 0.012, "minMonth": 6, "cooldown": 30,
     "headline": "Major airline drops direct flight to {island}",
+    "tone": "bad",
     "effects": { "tourismShock": -0.12 }
   },
   {
     "id": "travel-award",
     "probability": 0.015, "minMonth": 3, "cooldown": 24, "condition": "environment > 70",
     "headline": "{island} named 'Best Hidden Beach Island' by travel magazine",
+    "tone": "good",
     "effects": { "tourismBase": 0.03, "approval": 1 }
   },
   {
     "id": "sargassum",
     "probability": 0.02, "minMonth": 2, "cooldown": 12, "months": [4, 5, 6, 7, 8],
     "headline": "Sargassum seaweed piles up on east coast beaches",
-    "effects": { "tourismShock": -0.04, "environment": -2 }
+    "tone": "bad",
+    "effects": { "tourismShock": -0.04, "environment": -2, "mapFlag": "sargassum" }
   }
 ]

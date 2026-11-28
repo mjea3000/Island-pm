@@ -1,14 +1,72 @@
 [
-  { "id": "tax", "name": "Sales & income tax", "unit": "%", "min": 5, "max": 30, "step": 1, "lagMonths": 3,
-    "description": "Main source of revenue. Higher tax slows the economy and is unpopular." },
-  { "id": "importDuty", "name": "Import duty", "unit": "%", "min": 0, "max": 30, "step": 1, "lagMonths": 2,
-    "description": "Tax on imported goods. Raises money fast but pushes up the cost of living." },
-  { "id": "marketing", "name": "Tourism marketing", "unit": "$M/yr", "min": 0, "max": 12, "step": 0.5, "lagMonths": 6,
-    "description": "Overseas advertising and airline deals. Brings in visitors, slowly." },
-  { "id": "infraSpend", "name": "Infrastructure spending", "unit": "$M/yr", "min": 0, "max": 30, "step": 1, "lagMonths": 8,
-    "description": "About $10M a year just maintains what exists. More builds it up, and creates construction jobs." },
-  { "id": "servicesSpend", "name": "Health & education spending", "unit": "$M/yr", "min": 10, "max": 45, "step": 1, "lagMonths": 6,
-    "description": "About $25M a year keeps standards steady. Also employs a lot of people." },
-  { "id": "protection", "name": "Environmental protection", "unit": "/100", "min": 0, "max": 100, "step": 5, "lagMonths": 6,
-    "description": "Rules on reef fishing, coastal building and waste. Costs a little and slightly limits development." }
+  {
+    "id": "tax",
+    "name": "Sales & income tax",
+    "unit": "%",
+    "min": 5,
+    "max": 30,
+    "step": 1,
+    "lagMonths": 3,
+    "description": "Main source of revenue. Higher tax slows the economy and is unpopular."
+  },
+  {
+    "id": "importDuty",
+    "name": "Import duty",
+    "unit": "%",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "lagMonths": 2,
+    "description": "Tax on imported goods. Raises money fast but pushes up the cost of living."
+  },
+  {
+    "id": "marketing",
+    "name": "Tourism marketing",
+    "unit": "$M/yr",
+    "min": 0,
+    "max": 12,
+    "step": 0.5,
+    "lagMonths": 6,
+    "description": "Overseas advertising and airline deals. Brings in visitors, slowly."
+  },
+  {
+    "id": "infraSpend",
+    "name": "Infrastructure spending",
+    "unit": "$M/yr",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "lagMonths": 8,
+    "description": "About $10M a year just maintains what exists. More builds it up, and creates construction jobs."
+  },
+  {
+    "id": "servicesSpend",
+    "name": "Health & education spending",
+    "unit": "$M/yr",
+    "min": 10,
+    "max": 45,
+    "step": 1,
+    "lagMonths": 6,
+    "description": "About $25M a year keeps standards steady. Also employs a lot of people."
+  },
+  {
+    "id": "protection",
+    "name": "Environmental protection",
+    "unit": "/100",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "lagMonths": 6,
+    "description": "Rules on reef fishing, coastal building and waste. Costs a little and slightly limits development."
+  },
+  {
+    "id": "vat",
+    "name": "Sales tax (VAT)",
+    "unit": "%",
+    "min": 0,
+    "max": 15,
+    "step": 0.5,
+    "lagMonths": 4,
+    "description": "A new tax on most purchases. Raises a lot of money, but pushes up prices and is hotly debated. Locked if your manifesto ruled it out."
+  }
 ]

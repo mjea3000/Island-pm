@@ -6,34 +6,206 @@
     "available": true,
     "blurb": "You inherit a calm, balanced island. Tourism is healthy, debt is manageable and the hurricane season has been kind. Don't break what works, and keep your promises.",
     "start": {
-      "visitors": 9.0, "unemployment": 6.5, "debtPct": 45, "inflation": 2.5,
-      "infrastructure": 55, "services": 55, "environment": 70,
-      "approval": 50, "unrest": 15, "gdp": 380, "population": 15200
+      "visitors": 9.0,
+      "unemployment": 6.5,
+      "debtPct": 45,
+      "inflation": 2.5,
+      "infrastructure": 55,
+      "services": 55,
+      "environment": 70,
+      "approval": 50,
+      "unrest": 15,
+      "gdp": 380,
+      "population": 15200,
+      "vatSupport": 38,
+      "unionPressure": 30
     },
-    "policies": { "tax": 15, "importDuty": 12, "marketing": 4, "infraSpend": 10, "servicesSpend": 25, "protection": 50 },
+    "policies": {
+      "tax": 15,
+      "importDuty": 12,
+      "marketing": 4,
+      "infraSpend": 10,
+      "servicesSpend": 25,
+      "protection": 50,
+      "vat": 0
+    },
     "hurricaneRiskPerMonth": 0.04,
     "worldShockRisk": 0.02,
     "rival": "Desmond Okafor-Hale",
     "constituencies": [
-      { "id": "c1", "name": "Port Belmont North", "lean": 12, "held": true, "mp": "You", "issue": "approval", "pm": true },
-      { "id": "c2", "name": "Port Belmont South", "lean": 8, "held": true, "mp": "Desmond Okafor-Hale", "issue": "debtPct", "rival": true },
-      { "id": "c3", "name": "Saltpond", "lean": 6, "held": true, "mp": "Marcia Lindo", "issue": "environment" },
-      { "id": "c4", "name": "Cayman Bay", "lean": 4, "held": true, "mp": "Tobias Rennick", "issue": "visitors" },
-      { "id": "c5", "name": "The Heights", "lean": 3, "held": true, "mp": "Grace Mbeki-Thorne", "issue": "services" },
-      { "id": "c6", "name": "Long Reef", "lean": 1, "held": true, "mp": "Samuel Achebe-Price", "issue": "unemployment" },
-      { "id": "c7", "name": "Windward", "lean": 0, "held": true, "mp": "Lorna Castell", "issue": "infrastructure" },
-      { "id": "c8", "name": "Fishers Point", "lean": -3, "held": false, "mp": "Errol Quashie", "issue": "inflation" },
-      { "id": "c9", "name": "East End", "lean": -5, "held": false, "mp": "Patrice Domingo", "issue": "unemployment" },
-      { "id": "c10", "name": "Coral Hill", "lean": -8, "held": false, "mp": "Neville Strand", "issue": "visitors" },
-      { "id": "c11", "name": "Sandy Ground", "lean": -12, "held": false, "mp": "Beverly Ayodele", "issue": "inflation" }
+      {
+        "id": "c1",
+        "name": "Port Belmont North",
+        "lean": 12,
+        "held": true,
+        "mp": "You",
+        "issue": "approval",
+        "pm": true,
+        "cv": {
+          "background": "Former schoolteacher and party leader",
+          "skill": 4,
+          "scandalRisk": 0.05
+        }
+      },
+      {
+        "id": "c2",
+        "name": "Port Belmont South",
+        "lean": 8,
+        "held": true,
+        "mp": "Desmond Okafor-Hale",
+        "issue": "debtPct",
+        "rival": true,
+        "cv": {
+          "background": "Ex-banker, ran the island's biggest trust company. Smooth, ambitious, popular with business",
+          "skill": 5,
+          "scandalRisk": 0.35
+        }
+      },
+      {
+        "id": "c3",
+        "name": "Saltpond",
+        "lean": 6,
+        "held": true,
+        "mp": "Marcia Lindo",
+        "issue": "environment",
+        "cv": {
+          "background": "Marine biologist who led the Saltpond conservation campaign",
+          "skill": 4,
+          "scandalRisk": 0.05
+        }
+      },
+      {
+        "id": "c4",
+        "name": "Cayman Bay",
+        "lean": 4,
+        "held": true,
+        "mp": "Tobias Rennick",
+        "issue": "visitors",
+        "cv": {
+          "background": "Owns two beach bars and a dive shop. Knows everyone in tourism",
+          "skill": 3,
+          "scandalRisk": 0.25
+        }
+      },
+      {
+        "id": "c5",
+        "name": "The Heights",
+        "lean": 3,
+        "held": true,
+        "mp": "Grace Mbeki-Thorne",
+        "issue": "services",
+        "cv": {
+          "background": "Senior nurse for 20 years, then hospital manager",
+          "skill": 4,
+          "scandalRisk": 0.08
+        }
+      },
+      {
+        "id": "c6",
+        "name": "Long Reef",
+        "lean": 1,
+        "held": true,
+        "mp": "Samuel Achebe-Price",
+        "issue": "unemployment",
+        "cv": {
+          "background": "Union shop steward at the port, popular with workers",
+          "skill": 2,
+          "scandalRisk": 0.15
+        }
+      },
+      {
+        "id": "c7",
+        "name": "Windward",
+        "lean": 0,
+        "held": true,
+        "mp": "Lorna Castell",
+        "issue": "infrastructure",
+        "cv": {
+          "background": "Civil engineer who rebuilt the airport runway after the last big storm",
+          "skill": 3,
+          "scandalRisk": 0.12
+        }
+      },
+      {
+        "id": "c8",
+        "name": "Fishers Point",
+        "lean": -3,
+        "held": false,
+        "mp": "Errol Quashie",
+        "issue": "inflation",
+        "cv": {
+          "background": "Fisherman's son, now a lawyer in Port Belmont",
+          "skill": 3,
+          "scandalRisk": 0.18
+        }
+      },
+      {
+        "id": "c9",
+        "name": "East End",
+        "lean": -5,
+        "held": false,
+        "mp": "Patrice Domingo",
+        "issue": "unemployment",
+        "cv": {
+          "background": "Runs the East End credit union",
+          "skill": 2,
+          "scandalRisk": 0.22
+        }
+      },
+      {
+        "id": "c10",
+        "name": "Coral Hill",
+        "lean": -8,
+        "held": false,
+        "mp": "Neville Strand",
+        "issue": "visitors",
+        "cv": {
+          "background": "Hotel general manager, recently returned from Miami",
+          "skill": 4,
+          "scandalRisk": 0.3
+        }
+      },
+      {
+        "id": "c11",
+        "name": "Sandy Ground",
+        "lean": -12,
+        "held": false,
+        "mp": "Beverly Ayodele",
+        "issue": "inflation",
+        "cv": {
+          "background": "Retired police inspector",
+          "skill": 3,
+          "scandalRisk": 0.1
+        }
+      }
     ]
   },
-  { "id": "tired-economy", "name": "Tired Economy", "difficulty": 2, "available": false,
-    "blurb": "Visitor numbers have been sliding for years and the young are leaving. Coming soon." },
-  { "id": "debt-trap", "name": "Debt Trap", "difficulty": 3, "available": false,
-    "blurb": "The last government borrowed heavily. Lenders are nervous. Coming soon." },
-  { "id": "post-hurricane", "name": "Post-Hurricane", "difficulty": 4, "available": false,
-    "blurb": "A Category 4 storm hit two weeks before the election. Rebuild, fast. Coming soon." },
-  { "id": "perfect-storm", "name": "Perfect Storm", "difficulty": 5, "available": false,
-    "blurb": "Debt, decline, damage and a divided party. Good luck. Coming soon." }
+  {
+    "id": "tired-economy",
+    "name": "Tired Economy",
+    "difficulty": 2,
+    "available": false,
+    "blurb": "Visitor numbers have been sliding for years and the young are leaving. Coming soon."
+  },
+  {
+    "id": "debt-trap",
+    "name": "Debt Trap",
+    "difficulty": 3,
+    "available": false,
+    "blurb": "The last government borrowed heavily. Lenders are nervous. Coming soon."
+  },
+  {
+    "id": "post-hurricane",
+    "name": "Post-Hurricane",
+    "difficulty": 4,
+    "available": false,
+    "blurb": "A Category 4 storm hit two weeks before the election. Rebuild, fast. Coming soon."
+  },
+  {
+    "id": "perfect-storm",
+    "name": "Perfect Storm",
+    "difficulty": 5,
+    "available": false,
+    "blurb": "Debt, decline, damage and a divided party. Good luck. Coming soon."
+  }
 ]

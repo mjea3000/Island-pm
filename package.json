@@ -1,7 +1,7 @@
 {
   "name": "island-pm",
   "productName": "Island PM",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Island PM: a real-time political sim. You are the newly elected Prime Minister of a small island nation.",
   "main": "build/main.js",
   "private": true,

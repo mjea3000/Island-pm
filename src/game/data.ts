@@ -3,7 +3,7 @@
 // in a browser they are fetched; the single-file web build has them baked in.
 import { GameData } from "./types";
 
-const FILES = ["island", "factors", "policies", "scenarios", "events", "headlines", "rules"] as const;
+const FILES = ["island", "factors", "policies", "scenarios", "events", "headlines", "rules", "cabinet"] as const;
 
 declare global {
   interface Window {

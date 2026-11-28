@@ -3,7 +3,7 @@ import { app, BrowserWindow, ipcMain } from "electron";
 import * as fs from "fs";
 import * as path from "path";
 
-const FILES = ["island", "factors", "policies", "scenarios", "events", "headlines", "rules"];
+const FILES = ["island", "factors", "policies", "scenarios", "events", "headlines", "rules", "cabinet"];
 
 function dataDir(): string {
   // When packaged, data/ sits next to the app in resources/ so it can still be edited.

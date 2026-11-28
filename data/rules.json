@@ -12,8 +12,55 @@
   "coupBackers": 3,
   "coupMonths": 3,
   "warnings": {
-    "debtPct": [85, 100, 110],
-    "unrest": [55, 70, 80],
-    "approval": [35, 30]
+    "debtPct": [
+      85,
+      100,
+      110
+    ],
+    "unrest": [
+      55,
+      70,
+      80
+    ],
+    "approval": [
+      35,
+      30
+    ]
+  },
+  "vat": {
+    "uTurnApproval": {
+      "quiet": 4,
+      "loud": 9
+    },
+    "uTurnVotePenalty": {
+      "quiet": 1.5,
+      "loud": 4
+    },
+    "uTurnLoyalty": {
+      "quiet": 3,
+      "loud": 7
+    },
+    "brokenPledgeVotePenalty": {
+      "quiet": 2,
+      "loud": 5
+    },
+    "opinionWeight": {
+      "quiet": 0.1,
+      "loud": 0.18
+    }
+  },
+  "union": {
+    "demandThreshold": 60,
+    "demandCooldownMonths": 8,
+    "strikeMonthsMin": 1,
+    "strikeMonthsMax": 3
+  },
+  "cabinet": {
+    "appointLoyalty": 12,
+    "sackLoyalty": -40,
+    "droppedLoyalty": -15,
+    "passedOverLoyalty": -6,
+    "ministerLoyaltyBonus": 8,
+    "scandalChancePerMonth": 0.03
   }
 }

@@ -11,7 +11,7 @@ await build({ entryPoints: [r("src/main/main.ts"), r("src/main/preload.ts")], bu
 await build({ entryPoints: [r("src/game/simtest.ts")], bundle: true, outfile: r("build/simtest.js"), platform: "node", format: "cjs", logLevel: "warning" });
 
 if (process.argv.includes("--web")) {
-  const files = ["island", "factors", "policies", "scenarios", "events", "headlines", "rules"];
+  const files = ["island", "factors", "policies", "scenarios", "events", "headlines", "rules", "cabinet"];
   const data = Object.fromEntries(files.map((f) => [f, JSON.parse(fs.readFileSync(r(`data/${f}.json`), "utf8"))]));
   let html = fs.readFileSync(r("app/index.html"), "utf8");
   const css = fs.readFileSync(r("app/style.css"), "utf8");
