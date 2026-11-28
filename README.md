@@ -19,7 +19,7 @@ six policy sliders, a news ticker, and elections.
 1. On GitHub, open this repository and click the **Actions** tab.
 2. Click the newest green **Build Windows game** run.
 3. Scroll down to **Artifacts** and download **Island-PM-Windows**.
-4. Unzip it and double-click **Island PM .exe**. (Windows may warn that the app is unrecognised,
+4. Unzip it and double-click **Island PM 0.1.0.exe**. (Windows may warn that the app is unrecognised,
    because it isn't signed: click **More info → Run anyway**.)
 
 ### Option B: run it from the source code

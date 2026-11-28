@@ -13,6 +13,7 @@
   --gov: #2ec4b6;
   --opp: #c06c84;
   --radius: 10px;
+  color-scheme: dark;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
@@ -94,7 +95,7 @@ fieldset label { display: block; margin: 6px 0; cursor: pointer; }
 .row-buttons { display: flex; justify-content: space-between; align-items: center; }
 
 /* ---------- game ---------- */
-#screen-game { display: grid; grid-template-rows: auto auto auto 1fr auto; height: 100vh; }
+#screen-game { display: grid; grid-template-rows: auto auto auto 1fr auto; height: 100%; }
 .topbar {
   display: grid; grid-template-columns: 1fr auto auto auto; gap: 24px; align-items: center;
   padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--line);
@@ -196,3 +197,16 @@ fieldset label { display: block; margin: 6px 0; cursor: pointer; }
 .won { color: var(--gov); font-weight: 600; }
 .lost { color: var(--opp); }
 .bigstat { font-size: 40px; font-weight: 700; }
+
+/* ---------- narrow windows / phones ---------- */
+@media (max-width: 900px) {
+  .scenario-list { grid-template-columns: repeat(2, 1fr); }
+  .settings, .two-col, .game-grid { grid-template-columns: 1fr; }
+  .topbar { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions { grid-column: 1 / -1; flex-wrap: wrap; }
+  .dashboard { grid-template-columns: repeat(2, 1fr); }
+  .names { flex-direction: column; }
+  .names input { width: 100%; }
+  .manifesto-wrap { overflow-x: auto; }
+  .logo { font-size: 40px; }
+}
